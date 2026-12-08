@@ -1,5 +1,8 @@
 // #Sireum #Logika
+<<<<<<< HEAD
 //@Logika: --manual
+=======
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 import org.sireum._
 import org.sireum.justification._
@@ -18,6 +21,7 @@ def mult(x: Z, y: Z): Z = {
 
   //what goes here?
 
+<<<<<<< HEAD
   //prove the invariant(s) is true before the loop begins
   Deduce(
     1 ( total == 0 ) by Premise, //from assignment
@@ -30,6 +34,9 @@ def mult(x: Z, y: Z): Z = {
     //want: total == x*i
     //want: i <= y
   )
+=======
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
   while (i < y) {
     //what goes here?
@@ -38,6 +45,7 @@ def mult(x: Z, y: Z): Z = {
       total == x*i,
       i <= y
     )
+<<<<<<< HEAD
 
     //don't need this block (won't lose information)
     Deduce(
@@ -84,6 +92,14 @@ def mult(x: Z, y: Z): Z = {
     6 ( total == x*y ) by Algebra*(4,5)
   )
 
+=======
+    //assume the invariant(s) are true here
+
+    total = total + x
+    i = i + 1
+  }
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
   //need: total == x*y to prove the postcondition
 
   return total
@@ -97,6 +113,7 @@ val b: Z = 4
 //prove precondition
 //b >= 0
 
+<<<<<<< HEAD
 Deduce(
   1 ( b == 4 ) by Premise,
   2 ( b >= 0 ) by Algebra*(1) //proves precondition
@@ -111,6 +128,9 @@ Deduce(
   4 ( ans == 20 ) by Algebra*(1,2,3)
 )
 
+=======
+var ans: Z = mult(a, b)
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 //what do we want to assert that ans is?
 //need: ans == 20
 

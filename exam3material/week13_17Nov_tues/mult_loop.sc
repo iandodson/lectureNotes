@@ -24,8 +24,14 @@ def mult(x: Z, y: Z): Z = {
     3 ( total == i*x ) by Algebra*(1,2), //proves the invariant
     //need: total == i*x (the invariant)
 
+<<<<<<< HEAD
     4 (y >= 0 ) by Premise,
     5 ( i <= y ) by Algebra*(2, 4) //proves the second invariant
+=======
+    //need: i <= y
+    4 ( y >= 0 ) by Premise, //the precondition
+    5 ( i <= y ) by Algebra*(2,4) //proves the second invariant
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
   )
 
   while (i < y) {
@@ -59,7 +65,12 @@ def mult(x: Z, y: Z): Z = {
       6 ( total == i*x ) by Algebra*(5), //proves invariant still true
       //goal: total == i*x
 
+<<<<<<< HEAD
       7 ( Old(i) < y ) by Premise,
+=======
+      //need to prove: i <= y 
+      7 ( Old(i) < y ) by Premise, //loop condition was true
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
       8 ( i <= y ) by Algebra*(1, 7) //proves second invariant
     )
 
@@ -69,9 +80,15 @@ def mult(x: Z, y: Z): Z = {
   }
 
   Deduce(
+<<<<<<< HEAD
     1 ( !(i < y) ) by Premise, //loop condition is false
     2 ( i <= y ) by Premise,
     3 ( i == y ) by Algebra*(1, 2),
+=======
+    1 ( !(i < y) ) by Premise, //loop condition is false i >= y
+    2 ( i <= y ) by Premise, //the second invariant is true
+    3 ( i == y ) by Algebra*(1,2),
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
     4 ( total == i*x ) by Premise, //loop invariant is true
     5 ( total == x*y ) by Algebra*(3,4) //proves postcondition
   )

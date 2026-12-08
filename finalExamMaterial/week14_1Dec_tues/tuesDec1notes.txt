@@ -16,6 +16,12 @@ Final exam: Wednesday, December 16 2:00-3:50 pm
 
 Canvas category: "midterm equivalent from final"
 
+<<<<<<< HEAD
+=======
+midterm exam category:
+    exam 1, exam 2, exam 3, midterm equivalent from final 
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 ////////////////////////////
 
@@ -97,7 +103,11 @@ Suppose "seq" is our sequence
 
 ∀ (0 until seq.size)(k => seq(k) == 0 )
     
+<<<<<<< HEAD
     --> what does this say?
+=======
+    --> what does this say? all values in seq are 0
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 
 
@@ -106,12 +116,18 @@ Similarly, can use ∃
 
 ∃ (0 until seq.size)(k => seq(k) == 0 )
 
+<<<<<<< HEAD
     --> what does this say?
+=======
+    --> what does this say? there is at least one value in
+        seq that is 0
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 ///////////////////////////
 
 Writing function contract for function with a sequence:
 
+<<<<<<< HEAD
 - Requires?
 - Modifies?
 - Ensures?
@@ -121,6 +137,26 @@ Writing function contract for function with a sequence:
 
 
 --> In(seq)
+=======
+- Requires? need to require whatever is needed to make
+    sure we don't go out of bounds
+- Modifies? say if the sequence parameter is changed 
+- Ensures? describe how sequence has changed at end of function 
+    describe what function is returning
+
+Contract(
+    Requires(...),
+    Modifies(seq),
+    Ensures(...)
+)
+
+
+(if seq is the name of the parameter)
+--> In(seq) the value of the sequence at the beginning of the 
+    function call
+
+    seq is the value at the end of the function call
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 
 
@@ -134,11 +170,36 @@ Example: function that sets first element in a sequence to 0
 
 in-class quiz
 
+<<<<<<< HEAD
+=======
+def another(arr: ZS, index: Z): Z = {
+    Contract(
+          Requires(index > 0, index < arr.size-1 ),
+           Modifies(arr),
+           Ensures(
+                Res[Z] == arr(index) + arr(index-1) + 1,
+                arr(index+1) == 10,
+                All(0 until arr.size) (k => k != index+1 -> 
+                                    In(arr)(k) == arr(k))
+           )                                   
+    )
+    var test: Z = arr(index) + arr(index-1)
+    arr(index+1) = 10
+    test = test + 1
+    return test
+}
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 ///////////////////////////
 
 Example: function that sets some position in a sequence to 0
 (seqZeroPos.sc)
 
+<<<<<<< HEAD
+=======
+--> skipped, try on your own 
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 ///////////////////////////
 
 Example: swap function
@@ -149,10 +210,24 @@ Example: swap function
 Functions with sequences and loops.
 --> same idea, but loop invariant block needs to:
 
+<<<<<<< HEAD
+=======
+"bound the loop counter" - describe its lower bound and its upper bound
+say that the size doesn't change 
+describe what part of sequence has changed
+describe what parts of sequence are unchanged
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 
 //////////////////////////
 
+<<<<<<< HEAD
+=======
+<-- stopped here, will continue Thursday
+
+//////////////////////////
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 Example: function that sets every position in a sequence to 10
 (seqAll10.sc)
 

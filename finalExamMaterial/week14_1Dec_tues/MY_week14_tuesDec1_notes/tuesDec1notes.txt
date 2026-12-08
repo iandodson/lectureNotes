@@ -97,8 +97,13 @@ Suppose "seq" is our sequence
 
 ∀ (0 until seq.size)(k => seq(k) == 0 )
     
+<<<<<<< HEAD
     --> what does this say? A
     All positions in seq are 0
+=======
+    --> what does this say?
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 
 
@@ -107,12 +112,16 @@ Similarly, can use ∃
 ∃ (0 until seq.size)(k => seq(k) == 0 )
 
     --> what does this say?
+<<<<<<< HEAD
     There is at least one value in seq that is 0
+=======
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 ///////////////////////////
 
 Writing function contract for function with a sequence:
 
+<<<<<<< HEAD
 - Requires? Need to require whatever is needed to make sure we don't go out of bounds
 - Modifies? Say if the sequenece parameter is changed
 - Ensures? Describe how sequence has changed at end of function
@@ -127,6 +136,17 @@ Contract(
 --> In(seq) the value of the sequence at the beginning of the function call
 
     seq is the value at the end of the function call
+=======
+- Requires?
+- Modifies?
+- Ensures?
+
+
+
+
+
+--> In(seq)
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 
 

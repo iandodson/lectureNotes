@@ -3,7 +3,12 @@ HW 10 due tonight
 
 Exam 3 is Thursday, November 19
 
+<<<<<<< HEAD
 Drake and Rachel have an Exam 3 review session Wednesday, November 18 from 1:00-3:20 pm in DUE 1118
+=======
+Drake and Rachel have an Exam 3 review session:
+    Wednesday, November 18 from 1:00-3:20 pm in DUE 1118
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 //////////////////////////////
 
@@ -17,6 +22,10 @@ Today:
 Reminder: loop invariant(s)
 
 //what do we need here?
+<<<<<<< HEAD
+=======
+//prove the invariants all hold here (before loop begins)
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 while (condition) {
     Invariant(
@@ -27,11 +36,24 @@ while (condition) {
     )
 
     //what can we to do here?
+<<<<<<< HEAD
 
     //what do we need to do here?
 }
 
 //how to prove the postcondition?
+=======
+    //list each invariant as a premise
+
+    //what do we need to do here?
+    //prove that each invariant is true here (at the end of the iteration)
+}
+
+//how to prove the postcondition?
+!(condition)
+each invariant (all as premises)
+
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
 ////////////////////////
 
@@ -82,6 +104,7 @@ Topics:
     - Subst and Algebra
 
         m (claim that I'm rewriting)
+<<<<<<< HEAD
         n (LHS == RHS)
         Subst_<(n, m) rewriting the claim by replacing all LHS with RHS
         Subst_>(n, m) rewriting the claim by replacing all RHS with LHS
@@ -89,6 +112,20 @@ Topics:
     - Verifying programs with:
         - Variable assignments/expressions/updates
         - If/else statements
+=======
+        n ( LHS == RHS )
+
+        Subst_<(n, m) rewriting the claim by replacing all LHS with RHS
+        Subst_>(n, m) rewriting the claim by replacing all RHS with LHS
+
+        5 > 0 by Algebra
+    - Verifying programs with:
+        - Variable assignments/expressions/updates
+        - If/else statements
+            claim1 V claim2 by Premise
+                just need claim1 from if
+                and claim2 from else
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
         - Functions (plus recursive functions and calling functions)
         - Loops
     - Function contracts (meaning of preconditions/postconditions)
@@ -116,6 +153,7 @@ When doing programming logic:
 
 
 
+<<<<<<< HEAD
 Now, we will work through practice exam 3
 
 
@@ -140,3 +178,6 @@ We have that:
                                   = 2^k+2 - 2
 The inductive step holds.
 Thus we have proved our claim for all positive integers.
+=======
+Now, we will work through practice exam 3
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e

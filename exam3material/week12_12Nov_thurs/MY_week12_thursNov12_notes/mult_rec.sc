@@ -21,7 +21,15 @@ def mult(x: Z, y: Z): Z = {
   if (y == 0) {
     answer = 0
 
+    Deduce(
+      1 ( y == 0 ) by Premise, //if condition is true
+      2 ( answer == 0 ) by Premise, //from assignment
+      3 ( y >= 0 ) by Premise, //from precondition (not needed here)
+      4 ( answer == x*y ) by Algebra*(1,2) //proves postcondition for if branch
+    )
+
     //what do we need to do here?
+<<<<<<< HEAD
     Deduce (
       1 ( y == 0 ) by Premise,
       2 ( answer == 0 ) by Premise,
@@ -36,6 +44,16 @@ def mult(x: Z, y: Z): Z = {
       2 ( y >= 0 ) by Premise,
 
       3 ( y-1 >= 0 ) by Algebra*(1, 2)
+=======
+    //need: answer == x*y
+  } else {
+
+    //need to prove precondition (requires) before recursive call
+    Deduce(
+      1 ( y >= 0 ) by Premise, //precondition
+      2 ( !(y == 0) ) by Premise, //if condition is false
+      3 ( y-1 >= 0 ) by Algebra*(1,2) //proves precondition
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
     )
 
     //will tell me x*(y-1)
@@ -43,7 +61,18 @@ def mult(x: Z, y: Z): Z = {
     var temp: Z = mult(x, y-1)
     answer = x + temp
 
+    Deduce(
+      1 ( answer == x + temp ) by Premise, //from assignment
+      2 ( !(y == 0) ) by Premise, //if condition is false (not needed here)
+      3 ( temp == x*(y-1)  ) by Premise, //from postcondition after recursive call
+
+      4 ( temp == x*y - x ) by Algebra*(3),
+      5 ( answer == x + x*y - x ) by Algebra*(1,4),
+      6 ( answer == x*y ) by Algebra*(5) //proves postcondition for else
+    )
+
     //what do we need to show here?
+<<<<<<< HEAD
     Deduce(
       1 ( temp == x*(y-1) ) by Premise,
       2 ( answer == x + temp ) by Premise,
@@ -54,14 +83,26 @@ def mult(x: Z, y: Z): Z = {
       4 ( answer == x + x*y - x ) by Algebra*(2, 3),
       5 ( answer == x*y ) by Algebra*(4)
     )
+=======
+    //need: answer == x*y
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
   }
 
+  Deduce(
+    1 ( answer == x*y ) by Premise
+  )
+
   //what do we need to do here?
+<<<<<<< HEAD
   //need to prove the postcondition
   //need: answer == x*y
   Deduce(
     1 ( answer == x* y ) by Premise
   )
+=======
+  //need to prove the postcondition about what I am returning
+  //need: answer == x*y
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 
   return answer
 }
@@ -71,19 +112,39 @@ def mult(x: Z, y: Z): Z = {
 val a: Z = 5
 val b: Z = 4
 
+<<<<<<< HEAD
 Deduce (
   1 ( b == 4 ) by Premise,
   2 ( b >= 0 ) by Algebra*(1)
+=======
+//prove the precondition before the call
+Deduce(
+  1 ( b == 4 ) by Premise, //from assignment
+  2 ( b >= 0 ) by Algebra*(1) //proves precondition
+
+  //need: b >= 0
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 )
 
 var ans: Z = mult(a, b)
 
+<<<<<<< HEAD
 Deduce (
   1 (ans == a*b) by Premise,
   2 ( a == 5 ) by Premise,
   3 ( b == 4 ) by Premise,
 
   4 ( ans == 20 ) by Algebra*(1, 2, 3)
+=======
+//prove the assert
+Deduce(
+  1 ( a == 5 ) by Premise, //from assignment
+  2 ( b == 4 ) by Premise, //from assignment
+  3 ( ans == a*b ) by Premise, //from postcondition
+  4 ( ans == 20 ) by Algebra*(1,2,3) //proves assert
+
+  //need: ans == 20
+>>>>>>> 69ca482f29ab793b56b43c114dd6503a266b760e
 )
 
 //what do we want to assert that ans is?

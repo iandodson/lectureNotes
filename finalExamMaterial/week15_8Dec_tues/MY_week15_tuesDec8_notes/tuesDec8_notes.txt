@@ -4,6 +4,7 @@ Final exam: Wednesday, December 16 2:00-3:50 pm here (DUE 1109)
     cumulative
     a bit more emphasis on programming logic, content since exam 3
     midterm equivalent in Canvas
+        (sequences, global invariants)
 
 --> I'll post review material soon
 
@@ -57,16 +58,20 @@ public class Person {
 }
 
 --> good global invariant? (would it be true initially?)
+    age >=0
 
 --> setAge precondition?
+    a >= 0
 
 --> setAge postcondition?
+    age == a
 
 
 /////////////////////////////////////
 
 Function contracts when considering global variables/invariants:
     - Requires: what kind of parameters should we not allow?
+        parameters: make sure to only allow parameters that won't violate the invariants
 
     - Modifies: list any global variables that are changed
 
@@ -156,27 +161,37 @@ Functions:
 
 
     Fan on, speed 3, rotate on. Can we call setSpeed(2)?
+        NO
 
     Fan off, speed 0, rotate off. Can we call setSpeed(1)?
+        YES (and on should be set to true)
 
     Fan on, speed 2, rotate off. Can we call setSpeed(0)?
+        NO, can only change the speed by 1 at a time
 
     Fan on, speed 3, rotate on. Can we call setSpeed(4)?
+        YES
 
     Fan on, speed 3, rotate on. Can we call makeRotate()?
+        NO (because it is already rotating)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(5)?
+        NO (because the speed is already 5)
 
     Fan on, speed 5, rotate off. Can we call setSpeed(6)?
+        NO (that speed isn't allowed)
 
     Fan on, speed 1, rotate off. Can we call setSpeed(0)?
-
+        YES (and fan should be marked as off)
 
 
 setSpeed(speed: Z) preconditions?
-
+    differnece beteween speed and curSpeed should be exactly 1
+    speed needs to be between 0 and 5
+    rotateON -> speed >= 3
 
     postconditions?
+        describe how we are chaning curSpeed == speed
 
 ///////////////////////////
 

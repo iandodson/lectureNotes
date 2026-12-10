@@ -27,7 +27,7 @@ public class Account {
         _elite = false;
 
         //what should we do here?
-
+        globalAsserts();
     }
     /*@
         requires amount >= 0;
@@ -35,6 +35,7 @@ public class Account {
     */
     public void deposit(int amount) {
         //what do we do here?
+        globalAsserts();
 
         //if my precondition is violated
         if (amount < 0) {
@@ -49,12 +50,13 @@ public class Account {
         }
 
         //what do we do here?
+        globalAsserts();
         
         //assert whatever our postcondition is
         assert _balance == oldBalance + amount;
 
         //assert our global invariants
-        globalAsserts();
+        // globalAsserts();
     }
 
     /*@
